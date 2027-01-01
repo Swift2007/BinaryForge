@@ -39,7 +39,6 @@ public/
 | ------------------------ | ----------------------- |
 | Company info, email, phone, location, socials | `src/data/site.ts` |
 | Products (status, link, screenshots), team | `src/data/content.ts` (`products`, `team`) |
-| WhatsApp link | `src/data/site.ts` → `whatsapp` |
 | Wording, story, principles, services, process, FAQ | `src/data/content.ts` |
 | Colors (single dark theme) | `src/styles/variables.css` (dark palette) |
 | Contact form backend (Web3Forms access key) | `src/data/site.ts` → `accessKey` |

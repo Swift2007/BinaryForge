@@ -31,8 +31,8 @@ import { hero } from '../data/content';
     display: flex;
     align-items: center;
     /* Full first screen: the backdrop runs from above the top edge (under
-       the floating navbar) to the exact bottom edge of the viewport.
-       The 12px matches
+       the floating navbar) to the exact bottom edge of the viewport, so
+       no bare background shows before the first scroll. The 12px matches
        the navbar offset that the -76px margin consumes. vh first as the
        fallback for browsers without svh. */
     min-height: calc(100vh + 12px);
@@ -60,13 +60,47 @@ import { hero } from '../data/content';
     align-items: center;
     gap: 32px;
     flex-wrap: wrap;
+    margin-top: 12px;
   }
+
   @media (max-width: 768px) {
     .hero {
-      padding: 156px 0 120px;
+      min-height: calc(100svh + 12px);
+      padding: 132px 0 136px;
+      align-items: center;
+    }
+    .hero-inner {
+      gap: 20px;
+    }
+    .hero-title {
+      max-width: 11ch;
+    }
+    .hero-lede {
+      max-width: 34rem;
     }
     .hero-actions {
-      gap: 16px 24px;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 48px;
+    }
+    .hero-actions :global(.btn) {
+      width: 100%;
+    }
+    .hero-actions .link-arrow {
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: 124px 0 120px;
+    }
+    .hero-title {
+      max-width: 10ch;
     }
   }
 </style>

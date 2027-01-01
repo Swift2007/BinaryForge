@@ -11,10 +11,7 @@ export const site = {
   // live in a list: both the contact section and the footer render
   // every entry as a dialable link.
   email: 'hautek265@gmail.com',
-  phones: ['+265 990265044', '+265 994481263'],
-  // WhatsApp number in international form, digits only, for example
-  // '265990000000'. The WhatsApp link stays hidden while this is empty.
-  whatsapp: '',
+  phones: ['+265 981 174 427'],
   // Studio remote for now: country-wide operation, no physical office.
   location: 'Malawi',
 
@@ -45,5 +42,5 @@ export const site = {
   // TODO(owner): replace with the real public URL of this site. The
   // contact form builds its post-submit redirect from this value, so
   // it must be set before deploying.
-  canonical: 'https://hautek.example.com/',
+  canonical: 'https://hautek.org/',
 };
