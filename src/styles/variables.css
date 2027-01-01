@@ -1,60 +1,40 @@
-/* HAUTEK design tokens. Single light theme, editorial minimal:
-   near-white cool grey, hairline borders, no shadows. The accent is
-   the deep navy from the original palette, used sparingly: buttons,
-   focus ring, details. The hero photo is the one rich element;
-   everything else stays flat so it reads as intentional.
+/* HAUTEK design tokens. Single dark theme: near-black navy, hairline
+   borders, one bright blue accent for buttons, focus and details.
    Owner: safe to edit. Change colors or fonts here and the whole
    site follows. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Type. Fraunces for display/headlines; Inter for body and UI.
-     Both self-hosted via @fontsource (see base.css). */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     system-ui, sans-serif;
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
 
-  /* Page tones: very light cool grey so the navy family sits true. */
-  --bg: #f6f7f9;
-  --bg-alt: #eef1f4;
-  --surface: #ffffff;
-  --border: #dde3e9;
-  /* Interactive boundaries only: every control edge (form fields)
-     must sit at 3:1 against its background (WCAG 1.4.11). The old
-     field border was --border (#dde3e9), which measures 1.29:1 on the
-     white field. Dividers and decorative rules keep --border. */
-  --border-strong: #7d90a3;
+  --bg: #070b14;
+  --bg-alt: #111a2b;
+  --surface: #0e1524;
+  --border: #1f2a40;
+  --border-strong: #5f7394;
 
-  /* Ink navy. Muted clears 4.5:1 on the page tone for body text. */
-  --text: #0a1931;
-  --muted: #3d5a76;
-  --heading: #0a1931;
+  --text: #eef3fb;
+  --muted: #9fb0ca;
+  --heading: #eef3fb;
 
-  /* The one accent: the logo's blue (the A in the HAUTEK wordmark).
-     Buttons and focus are blue with white ink; hover drops to the
-     darker ink navy. */
-  --accent: #0d3b66;
-  --accent-hover: #0a1931;
-  --accent-ink: #ffffff;
-  --focus-ring: #0d3b66;
-  --ring-soft: rgb(13 59 102 / 0.16);
+  --accent: #5aa9ff;
+  --accent-hover: #8cc4ff;
+  --accent-ink: #06101f;
+  --focus-ring: #8cc4ff;
+  --ring-soft: rgb(90 169 255 / 0.25);
 
-  /* Chrome. The navbar fill is a thin glass tint: low opacity on
-     purpose, so the blurred photo shows through and the glass reads.
-     The sheen, hairline and highlights live in the Navbar component
-     on top of it. */
-  --nav-bg: rgb(255 255 255 / 0.16);
-  --bar-shadow: rgb(10 25 49 / 0.08);
-  --selection-bg: rgb(74 127 167 / 0.28);
+  --nav-bg: rgb(14 21 36 / 0.6);
+  --bar-shadow: rgb(0 0 0 / 0.4);
+  --selection-bg: rgb(90 169 255 / 0.35);
 
-  /* Form fields. */
-  --input-bg: #ffffff;
+  --input-bg: #0e1524;
 
-  /* Footer: a flat ink-navy card, as before. */
-  --card: #0a1931;
+  --card: #0e1524;
   --on-dark: #ffffff;
-  --on-dark-muted: #b3cfe5;
-  --card-line: rgb(179 207 229 / 0.25);
+  --on-dark-muted: #9fb0ca;
+  --card-line: rgb(159 176 202 / 0.2);
 
   /* Motion: consistent, restrained timing for UI and page transitions. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

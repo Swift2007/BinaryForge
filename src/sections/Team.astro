@@ -1,0 +1,57 @@
+<!-- HAUTEK team: renders only once real people are listed in
+     src/data/content.ts (team). -->
+---
+import { team } from '../data/content';
+---
+
+{
+  team.members.length > 0 && (
+    <section id="team" class="section" aria-labelledby="team-heading">
+      <div class="container">
+        <p class="eyebrow">{team.eyebrow}</p>
+        <h2 id="team-heading" class="h2">{team.heading}</h2>
+        <ul class="members">
+          {team.members.map((m) => (
+            <li>
+              {m.photo && <img src={m.photo} alt={m.name} loading="lazy" />}
+              <h3>{m.name}</h3>
+              <p class="role">{m.role}</p>
+              <p>{m.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .eyebrow {
+    margin-bottom: 24px;
+  }
+  .members {
+    list-style: none;
+    padding: 40px 0 0;
+    margin-top: 64px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 48px 32px;
+  }
+  .members img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .members p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .members .role {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+</style>

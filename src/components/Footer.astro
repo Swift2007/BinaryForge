@@ -283,6 +283,10 @@ import whatsappLogo from '../assets/icons/whatsapp.svg?raw';
       justify-items: start;
       text-align: left;
     }
+    /* Full row for contact details, so the email is not broken mid-word. */
+    .footer-top > div.footer-col {
+      grid-column: 1 / -1;
+    }
     .footer-base {
       flex-direction: column;
       align-items: flex-start;

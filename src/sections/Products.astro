@@ -1,22 +1,40 @@
-<!-- HAUTEK work: selected projects, one row each, linking to the
-     project pages. OWNER: edit entries in src/data/content.ts (work). -->
+<!-- HAUTEK products: our own apps, one row each, linking to the
+     product pages. OWNER: edit entries in src/data/content.ts (products). -->
 ---
-import { work } from '../data/content';
+import { products } from '../data/content';
 ---
 
-<section id="work" class="section work" aria-labelledby="work-heading">
+<section id="products" class="section work" aria-labelledby="products-heading">
   <div class="container">
-    <p class="eyebrow">{work.eyebrow}</p>
-    <h2 id="work-heading" class="h2">{work.heading}</h2>
-    <p class="body-copy">{work.intro}</p>
+    <p class="eyebrow">{products.eyebrow}</p>
+    <h2 id="products-heading" class="h2">{products.heading}</h2>
+    <p class="body-copy">{products.intro}</p>
 
     <ul class="work-list">
       {
-        work.items.map((w) => (
+        products.items.map((w) => (
           <li class="work-item">
-            <h3 class="work-title">{w.title}</h3>
+            <div>
+              <h3 class="work-title">{w.title}</h3>
+              {w.status && <p class="work-status">{w.status}</p>}
+            </div>
             <div class="work-body">
               <p>{w.text}</p>
+              {w.screenshots && (
+                <ul class="thumbs">
+                  {w.screenshots.slice(0, 3).map((shot) => (
+                    <li>
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        width="540"
+                        height="960"
+                        loading="lazy"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
               <a
                 class="work-link"
                 href={w.href}
@@ -65,11 +83,31 @@ import { work } from '../data/content';
     font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
     line-height: 1.15;
   }
+  .work-status {
+    margin-top: 8px;
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
   .work-body p {
     color: var(--muted);
     font-size: 1rem;
     max-width: 52ch;
     margin-bottom: 16px;
+  }
+  .thumbs {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 160px));
+    gap: 12px;
+    margin-block: 24px;
+  }
+  .thumbs img {
+    border: 1px solid var(--border);
+    border-radius: 12px;
   }
   .work-link {
     display: inline-flex;

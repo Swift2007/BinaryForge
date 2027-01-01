@@ -1,5 +1,5 @@
 /* HAUTEK motion: restrained, cohesive, and site-wide.
-   1. Arrival: the hero image settles and content rises in sequence on load.
+   1. Arrival: content rises in sequence on load.
       Chrome stays stable; the hero is the one deliberate entrance.
    2. Page changes cross-fade while the shared navbar persists.
    3. Sections and the footer settle in as they enter the viewport where
@@ -10,28 +10,6 @@
 
 /* Entrance keyframes: opacity and transform only (compositor-friendly),
    with smooth deceleration and no overshoot. */
-@-webkit-keyframes hero-photo-in {
-  from {
-    opacity: 0;
-    -webkit-transform: scale(1.035);
-    transform: scale(1.035);
-  }
-  to {
-    opacity: 1;
-    -webkit-transform: scale(1);
-    transform: scale(1);
-  }
-}
-@keyframes hero-photo-in {
-  from {
-    opacity: 0;
-    transform: scale(1.035);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
 @-webkit-keyframes rise-in {
   from {
     opacity: 0;
@@ -78,12 +56,6 @@
 }
 
 /* Hero arrival: a calm, staged sequence with consistent easing. */
-.hero-bg img {
-  -webkit-animation: hero-photo-in 1100ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))
-    both;
-  animation: hero-photo-in 1100ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1))
-    both;
-}
 .hero-title {
   -webkit-animation: rise-in 640ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) 120ms
     both;
@@ -131,9 +103,6 @@
 
 /* Mobile tuning: slightly shorter, tighter motion for smaller screens. */
 @media (max-width: 768px) {
-  .hero-bg img {
-    animation-duration: 900ms;
-  }
   .hero-title {
     animation-duration: 560ms;
     animation-delay: 80ms;

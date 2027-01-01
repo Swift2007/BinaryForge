@@ -7,7 +7,7 @@ export const site = {
   name: 'HAUTEK',
   tagline: 'Software built to last.',
 
-  // Real contact details: Malawi numbers, ProtonMail inbox. Numbers
+  // Real contact details: Malawi numbers, Gmail inbox. Numbers
   // live in a list: both the contact section and the footer render
   // every entry as a dialable link.
   email: 'hautek265@gmail.com',
@@ -32,8 +32,8 @@ export const site = {
   // page: the navbar and footer also render on sub-pages (projects,
   // terms, privacy, sent), where a bare anchor has no target.
   nav: [
+    { label: 'Products', href: '/#products' },
     { label: 'Services', href: '/#services' },
-    { label: 'Work', href: '/#work' },
     { label: 'Process', href: '/#process' },
     { label: 'FAQ', href: '/#faq' },
     { label: 'Contact', href: '/#contact' },

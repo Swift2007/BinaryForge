@@ -138,6 +138,7 @@ h3 {
     color var(--dur-base, 220ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
     border-color var(--dur-base, 220ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
     transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    translate 200ms ease-out,
     box-shadow var(--dur-base, 220ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 /* Press feedback at once (pointer-down), not on release. */

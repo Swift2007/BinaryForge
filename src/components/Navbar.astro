@@ -5,17 +5,25 @@
 ---
 import Brand from './Brand.astro';
 import { site } from '../data/site';
+import { team } from '../data/content';
+
+// The Team link appears only when the Team section does.
+const nav = site.nav.flatMap((item) =>
+  item.label === 'FAQ' && team.members.length > 0
+    ? [{ label: 'Team', href: '/#team' }, item]
+    : [item]
+);
 ---
 
 <header class="navbar">
   <div class="navbar-bar">
     <a class="brand" href="/#top" aria-label={`${site.name} home`}>
-      <Brand />
+      <Brand variant="light" />
     </a>
 
     <nav class="links" aria-label="Primary">
       {
-        site.nav.map((item) => (
+        nav.map((item) => (
           <a class="nav-link" href={item.href}>
             {item.label}
           </a>
@@ -40,7 +48,7 @@ import { site } from '../data/site';
         <div class="menu-panel">
           <nav aria-label="Mobile">
             {
-              site.nav.map((item) => (
+              nav.map((item) => (
                 <a class="menu-link" href={item.href}>
                   {item.label}
                 </a>
@@ -76,20 +84,20 @@ import { site } from '../data/site';
     height: 64px;
     margin-inline: auto;
     padding-inline: 24px;
-    background: rgba(246, 247, 249, 0.82);
+    background: rgb(14 21 36 / 0.82);
     backdrop-filter: blur(16px) saturate(180%);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--border);
     border-radius: 9999px;
     box-shadow:
-      0 10px 28px rgb(10 25 49 / 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      0 10px 28px var(--bar-shadow),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
   }
   @supports not (
     (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
   ) {
     .navbar-bar {
-      background: rgba(246, 247, 249, 0.97);
+      background: rgb(14 21 36 / 0.97);
       border-color: var(--border);
     }
   }
@@ -199,7 +207,7 @@ import { site } from '../data/site';
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 12px 40px rgb(10 25 49 / 0.12);
+    box-shadow: 0 12px 40px var(--bar-shadow);
     /* Enters from the button that triggered it: fade and a 4px drop
        toward the page. Closing snaps: <details> unrenders content and
        CSS has no reverse hook here without restructuring the layout. */

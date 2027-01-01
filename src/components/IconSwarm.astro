@@ -1,0 +1,257 @@
+<!-- HAUTEK hero background: tech icons that drift, swarm the cursor and
+     scatter on tap or click. Decorative only, so hidden from assistive
+     tech. OWNER: tune the numbers in SETTINGS, or add icons to ICONS. -->
+<canvas class="swarm" aria-hidden="true"></canvas>
+
+<style>
+  .swarm {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* the hero listens, so links stay clickable */
+  }
+</style>
+
+<script>
+  const SETTINGS = {
+    areaPerIcon: 22000, // px² of hero per icon; lower means more icons
+    minIcons: 18,
+    maxIcons: 56,
+    pull: 0.045, // how strongly icons chase the cursor
+    range: 300, // px; icons further from the cursor than this ignore it
+    gap: 34, // px of breathing room kept between icons
+    burst: 22, // how hard a tap throws them
+    calmMs: 2800, // how long they bounce around before regrouping
+    opacity: 0.5,
+  };
+
+  // Line icons on a 24x24 grid, as SVG path data.
+  const ICONS = [
+    'M8 6 2 12l6 6M16 6l6 6-6 6', // code
+    'M3 4h18v16H3zM7 9l3 3-3 3M13 15h4', // terminal
+    'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0', // database
+    'M7 18a5 5 0 0 1-.5-10 6 6 0 0 1 11.500 2A4 4 0 0 1 17 18z', // cloud
+    'M7 7h10v10H7zM10 2v5M14 2v5M10 17v5M14 17v5M2 10h5M2 14h5M17 10h5M17 14h5', // chip
+    'M7 2h10v20H7zM11 18h2', // phone
+    'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01', // wifi
+    'M6 3v18M6 15c8 0 12-2 12-7M18 4a2 2 0 1 0 .01 0', // branch
+    'M4 4h16v7H4zM4 13h16v7H4zM8 7.500h.01M8 16.500h.01', // server
+    'M12 2a10 10 0 1 0 .01 0M2 12h20M12 2c-7 6-7 14 0 20c7-6 7-14 0-20', // globe
+  ];
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.swarm');
+  const host = canvas?.parentElement;
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && host && ctx) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const colour =
+      getComputedStyle(canvas).getPropertyValue('--accent').trim() || '#5aa9ff';
+    const paths = ICONS.map((d) => new Path2D(d));
+
+    type Icon = {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      path: Path2D;
+      orbit: number; // each icon keeps its own distance from the cursor
+      phase: number;
+    };
+
+    let icons: Icon[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let last = 0;
+    let visible = true;
+    let calmUntil = 0;
+    const target = { x: 0, y: 0, on: false };
+
+    const random = (min: number, max: number) =>
+      min + Math.random() * (max - min);
+
+    function draw() {
+      ctx!.clearRect(0, 0, width, height);
+      ctx!.strokeStyle = colour;
+      // Fainter on narrow screens, where icons pass behind the text.
+      ctx!.globalAlpha = width < 700 ? SETTINGS.opacity / 2 : SETTINGS.opacity;
+      ctx!.lineCap = 'round';
+      ctx!.lineJoin = 'round';
+      ctx!.lineWidth = 1.6;
+      for (const i of icons) {
+        const scale = i.size / 24;
+        ctx!.save();
+        ctx!.translate(i.x, i.y);
+        ctx!.rotate(Math.max(-0.4, Math.min(0.4, i.vx * 0.05)));
+        ctx!.scale(scale, scale);
+        ctx!.translate(-12, -12);
+        ctx!.stroke(i.path);
+        ctx!.restore();
+      }
+    }
+
+    function step(now: number) {
+      // 1 at 60fps, so speed matches on faster screens.
+      const dt = Math.min((now - last) / 16.7, 3);
+      last = now;
+      const scattered = now < calmUntil;
+      const chasing = target.on && !scattered;
+      // Narrow screens get a shorter reach, so a touch moves only nearby icons.
+      const range = Math.min(SETTINGS.range, width * 0.45);
+
+      for (const i of icons) {
+        const dx = target.x - i.x;
+        const dy = target.y - i.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const pulled = chasing && dist < range;
+
+        if (pulled) {
+          const force =
+            Math.max(-1, Math.min(1, (dist - i.orbit) / 120)) *
+            SETTINGS.pull *
+            8;
+          // Toward the ring around the cursor, plus a sideways swirl.
+          i.vx += ((dx * force - dy * 0.12) / dist) * dt;
+          i.vy += ((dy * force + dx * 0.12) / dist) * dt;
+        } else {
+          i.vx += Math.cos(now / 1400 + i.phase) * 0.012 * dt;
+          i.vy += Math.sin(now / 1700 + i.phase) * 0.012 * dt;
+        }
+
+        // Keep neighbours from stacking on each other.
+        for (const o of icons) {
+          if (o === i) continue;
+          const dx = i.x - o.x;
+          const dy = i.y - o.y;
+          const d2 = dx * dx + dy * dy;
+          const min = (i.size + o.size) / 2 + SETTINGS.gap;
+          if (d2 > 0 && d2 < min * min) {
+            const d = Math.sqrt(d2);
+            // The closer they are, the harder they push apart.
+            const push = (1 - d / min) * 0.6 * dt;
+            i.vx += (dx / d) * push;
+            i.vy += (dy / d) * push;
+          }
+        }
+
+        // Very little drag after a tap, so they keep bouncing.
+        const drag = scattered ? 0.992 : pulled ? 0.92 : 0.97;
+        const friction = Math.pow(drag, dt);
+        i.vx *= friction;
+        i.vy *= friction;
+        i.x += i.vx * dt;
+        i.y += i.vy * dt;
+
+        // Bounce off the edges.
+        if (i.x < 0 || i.x > width) i.vx *= -1;
+        if (i.y < 0 || i.y > height) i.vy *= -1;
+        i.x = Math.max(0, Math.min(width, i.x));
+        i.y = Math.max(0, Math.min(height, i.y));
+      }
+
+      draw();
+      frame = requestAnimationFrame(step);
+    }
+
+    // Runs only while the hero is on screen and motion is allowed.
+    function run() {
+      cancelAnimationFrame(frame);
+      if (still.matches) return draw();
+      if (!visible) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+
+    function resize() {
+      const box = host!.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const oldWidth = width;
+      const oldHeight = height;
+      width = box.width;
+      height = box.height;
+      canvas!.width = width * ratio;
+      canvas!.height = height * ratio;
+      ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const count = Math.round(
+        Math.max(
+          SETTINGS.minIcons,
+          Math.min(SETTINGS.maxIcons, (width * height) / SETTINGS.areaPerIcon)
+        )
+      );
+      for (const i of icons) {
+        i.x *= width / (oldWidth || width);
+        i.y *= height / (oldHeight || height);
+      }
+      icons.length = Math.min(icons.length, count);
+      while (icons.length < count) {
+        icons.push({
+          x: random(0, width),
+          y: random(0, height),
+          vx: random(-0.6, 0.6),
+          vy: random(-0.6, 0.6),
+          size: random(20, 36),
+          path: paths[icons.length % paths.length],
+          orbit: random(50, 210),
+          phase: random(0, Math.PI * 2),
+        });
+      }
+      run();
+    }
+
+    function aim(e: PointerEvent) {
+      const box = host!.getBoundingClientRect();
+      target.x = e.clientX - box.left;
+      target.y = e.clientY - box.top;
+      target.on = true;
+    }
+
+    function scatter() {
+      for (const i of icons) {
+        const dx = i.x - target.x;
+        const dy = i.y - target.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const power = SETTINGS.burst * random(0.6, 1.2) * (200 / (200 + dist));
+        i.vx += (dx / dist) * power;
+        i.vy += (dy / dist) * power;
+      }
+      calmUntil = performance.now() + SETTINGS.calmMs;
+    }
+
+    // A tap is a short press that barely moves; a swipe to scroll is not.
+    let press: { x: number; y: number; at: number } | null = null;
+
+    host.addEventListener('pointermove', aim);
+    host.addEventListener('pointerdown', (e) => {
+      press = { x: e.clientX, y: e.clientY, at: performance.now() };
+    });
+    host.addEventListener('pointerup', (e) => {
+      if (
+        press &&
+        performance.now() - press.at < 400 &&
+        Math.hypot(e.clientX - press.x, e.clientY - press.y) < 10
+      ) {
+        aim(e);
+        scatter();
+      }
+      press = null;
+      if (e.pointerType !== 'mouse') target.on = false;
+    });
+    const release = () => {
+      target.on = false;
+      press = null;
+    };
+    host.addEventListener('pointerleave', release);
+    host.addEventListener('pointercancel', release);
+
+    new ResizeObserver(resize).observe(host);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      run();
+    }).observe(host);
+    still.addEventListener('change', run);
+  }
+</script>

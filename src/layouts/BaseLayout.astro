@@ -1,6 +1,6 @@
 <!-- HAUTEK base layout: html shell, SEO and global CSS.
      OWNER: edit the SEO text only if the company description changes.
-     Single light theme: no theme script, no flash possible. -->
+     Single dark theme: no theme script, no flash possible. -->
 ---
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -15,8 +15,8 @@ interface Props {
   noindex?: boolean;
 }
 const {
-  title = 'HAUTEK | Software built to last',
-  description = 'HAUTEK is a small software startup in Malawi building mobile apps, websites, web applications and custom software. Software built to last.',
+  title = 'HAUTEK | Software startup in Malawi',
+  description = 'HAUTEK is a software startup in Malawi. We build our own apps, Serafim and HitaruJP, and software for businesses.',
   noindex = false,
 } = Astro.props;
 ---
@@ -44,7 +44,7 @@ const {
       content={`${site.canonical.replace(/\/$/, '')}/hero-bg.jpg`}
     />
 
-    <meta name="theme-color" content="#F6F7F9" />
+    <meta name="theme-color" content="#070b14" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Inter is self-hosted and bundled from @fontsource at build time
          (see src/styles/base.css), so no render-blocking font requests. -->
@@ -64,7 +64,7 @@ const {
       }
     </script>
 
-    <!-- Single light theme: no script needed, nothing to flash. -->
+    <!-- Single dark theme: no script needed, nothing to flash. -->
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
