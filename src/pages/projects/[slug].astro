@@ -1,28 +1,60 @@
-<!-- HAUTEK project page: one static page per entry in content.ts
-     (work). This is the destination for the "Recent projects" cards.
-     OWNER: project copy lives in src/data/content.ts (work). Legal
+<!-- HAUTEK product page: one static page per entry in content.ts
+     (products). This is the destination for the product rows.
+     OWNER: project copy lives in src/data/content.ts (products). Legal
      documents must exist at /terms/<slug> and /privacy/<slug>. -->
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { work } from '../../data/content';
+import Button from '../../components/Button.astro';
+import { products } from '../../data/content';
 
 export function getStaticPaths() {
-  return work.items.map((item) => ({ params: { slug: item.slug } }));
+  return products.items.map((item) => ({ params: { slug: item.slug } }));
 }
 
-const item = work.items.find((w) => w.slug === Astro.params.slug);
+const item = products.items.find((w) => w.slug === Astro.params.slug);
 if (!item) {
   return new Response(null, { status: 404 });
 }
 ---
 
-<BaseLayout title={`${item.title} | HAUTEK project`} description={item.text}>
+<BaseLayout title={`${item.title} | HAUTEK`} description={item.text}>
   <section class="section">
     <div class="container">
-      <p class="eyebrow">{work.eyebrow}</p>
+      <p class="eyebrow">{products.eyebrow}</p>
       <h1 class="h2">{item.title}</h1>
       <p class="body-copy">{item.text}</p>
       <p class="body-copy about">{item.about}</p>
+
+      {item.status && <p class="body-copy">Status: {item.status}</p>}
+
+      {
+        item.link && (
+          <div class="get">
+            <Button href={item.link.href} label={item.link.label} />
+          </div>
+        )
+      }
+
+      {
+        item.screenshots && (
+          <>
+            <ul class="shots">
+              {item.screenshots.map((shot) => (
+                <li>
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width="540"
+                    height="960"
+                    loading="lazy"
+                  />
+                </li>
+              ))}
+            </ul>
+            <p class="note">Screens show sample content.</p>
+          </>
+        )
+      }
 
       <hr class="rule" />
 
@@ -36,7 +68,7 @@ if (!item) {
         </li>
       </ul>
 
-      <a class="back" href="/#work">&larr; Back to all projects</a>
+      <a class="back" href="/#products">&larr; Back to all products</a>
     </div>
   </section>
 </BaseLayout>
@@ -49,6 +81,26 @@ if (!item) {
   }
   .about {
     color: var(--muted);
+  }
+  .get {
+    margin-top: 32px;
+  }
+  .shots {
+    list-style: none;
+    padding: 0;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .shots img {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
   .docs-heading {
     font-size: 0.8125rem;

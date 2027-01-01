@@ -1,13 +1,13 @@
 # HAUTEK website
 
-Astro is a static site builder: you write components in `.astro` files and it outputs plain HTML and CSS. This site ships no JavaScript.
+Astro is a static site builder: you write components in `.astro` files and it outputs plain HTML and CSS. The only JavaScript is the hero animation (`src/components/IconSwarm.astro`) and the magnetic button (`src/components/Button.astro`).
 
 ## Requirements
 
 - Node.js 18 or newer and npm (Astro 4; verified on Node 24).
-- Nothing else to run it: static output, no adapter, no UI libraries, no JavaScript in the shipped page.
+- Nothing else to run it: static output, no adapter, no UI libraries, no JavaScript apart from the hero icon animation and magnetic button.
 - Before launch, fill the placeholders in `src/data/site.ts`: email, phone, location, social URLs, `accessKey` (your Web3Forms key), `canonical` (plus `site:` in `astro.config.mjs`).
-- Design rules the code follows: single light warm-paper theme (tokens in `src/styles/variables.css`), Fraunces 500 + 600 for headlines and the wordmark, Inter 400 + 600 for body and UI, one ink accent used sparingly, full-pill buttons, hairline dividers instead of decorated cards, restrained motion (hero load-in, section and footer scroll-settle, page cross-fades, menu fade-in; progressive CSS only, `prefers-reduced-motion` respected).
+- Design rules the code follows: single dark theme (tokens in `src/styles/variables.css`), Fraunces 500 + 600 for headlines and the wordmark, Inter 400 + 600 for body and UI, one ink accent used sparingly, full-pill buttons, hairline dividers instead of decorated cards, restrained motion (hero load-in, section and footer scroll-settle, page cross-fades, menu fade-in; progressive CSS only, `prefers-reduced-motion` respected).
 
 ## Install and run
 
@@ -21,11 +21,11 @@ npm run preview  # preview the built site
 ## Folder tree
 
 src/
-  layouts/BaseLayout.astro   # html shell, SEO, navbar + footer (single light theme)
-  pages/index.astro          # assembles Hero, WhyUs, Services, Process, FAQ, Contact
+  layouts/BaseLayout.astro   # html shell, SEO, navbar + footer (single dark theme)
+  pages/index.astro          # assembles Hero, Products, Services, WhyUs, Team, Process, FAQ, Contact
   pages/sent.astro, pages/terms.astro, pages/privacy.astro  # success page + legal pages (lawyer review recommended)
   components/                # Navbar, Footer, Brand, Button, ContactForm
-  sections/                  # Hero, WhyUs, Services, Process, FAQ, Contact
+  sections/                  # Hero, Products, Services, WhyUs, Team, Process, FAQ, Contact
   data/site.ts               # company facts (email, phone, location, socials, form endpoint)
   data/content.ts            # all page wording (hero, story, principles, services, process, faq)
   styles/                    # variables.css, base.css, animations.css
@@ -38,8 +38,10 @@ public/
 | I want to change…        | Edit this file          |
 | ------------------------ | ----------------------- |
 | Company info, email, phone, location, socials | `src/data/site.ts` |
+| Products (status, link, screenshots), team | `src/data/content.ts` (`products`, `team`) |
+| WhatsApp link | `src/data/site.ts` → `whatsapp` |
 | Wording, story, principles, services, process, FAQ | `src/data/content.ts` |
-| Colors (single light theme) | `src/styles/variables.css` (warm paper + ink palette) |
+| Colors (single dark theme) | `src/styles/variables.css` (dark palette) |
 | Contact form backend (Web3Forms access key) | `src/data/site.ts` → `accessKey` |
 | Brand wordmark | `src/components/Brand.astro` (text; replace the span with an image to use a real logo) |
 | Page title and SEO text | `src/layouts/BaseLayout.astro` |

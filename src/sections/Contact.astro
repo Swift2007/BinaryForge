@@ -24,6 +24,11 @@ import { contact } from '../data/content';
             {phone}
           </a>
         ))}
+        {site.whatsapp && (
+          <a class="detail-tel" href={`https://wa.me/${site.whatsapp}`}>
+            Message us on WhatsApp
+          </a>
+        )}
         {site.location && <span>{site.location}</span>}
       </address>
       <div>

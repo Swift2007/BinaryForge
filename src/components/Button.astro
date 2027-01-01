@@ -6,10 +6,42 @@ interface Props {
   href: string;
   label: string;
   variant?: 'primary';
+  magnetic?: boolean; // leans toward a nearby mouse pointer
 }
-const { href, label, variant = 'primary' } = Astro.props;
+const { href, label, variant = 'primary', magnetic = false } = Astro.props;
 ---
 
-<a class:list={['btn', variant === 'primary' && 'btn-primary']} href={href}>
+<a class:list={['btn', variant === 'primary' && 'btn-primary']} href={href} data-magnetic={magnetic ? '' : undefined}>
   {label}
 </a>
+
+<script>
+  const REACH = 90; // px beyond the button's edge where the pull starts
+  const STRENGTH = 0.35; // share of the pointer's offset the button follows
+
+  const buttons = document.querySelectorAll<HTMLElement>('[data-magnetic]');
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  window.addEventListener('pointermove', (e) => {
+    if (!mouse.matches || still.matches) return;
+    for (const button of buttons) {
+      const box = button.getBoundingClientRect();
+      // Measure from the resting spot, not from where it has moved to.
+      const [ox = 0, oy = 0] = (button.style.translate || '')
+        .split(' ')
+        .map((v) => parseFloat(v) || 0);
+      const dx = e.clientX - (box.left - ox + box.width / 2);
+      const dy = e.clientY - (box.top - oy + box.height / 2);
+      const near =
+        Math.abs(dx) < box.width / 2 + REACH &&
+        Math.abs(dy) < box.height / 2 + REACH;
+      button.style.translate = near
+        ? `${dx * STRENGTH}px ${dy * STRENGTH}px`
+        : '';
+    }
+  });
+  document.documentElement.addEventListener('pointerleave', () => {
+    for (const button of buttons) button.style.translate = '';
+  });
+</script>

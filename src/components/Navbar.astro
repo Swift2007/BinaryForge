@@ -5,17 +5,25 @@
 ---
 import Brand from './Brand.astro';
 import { site } from '../data/site';
+import { team } from '../data/content';
+
+// The Team link appears only when the Team section does.
+const nav = site.nav.flatMap((item) =>
+  item.label === 'FAQ' && team.members.length > 0
+    ? [{ label: 'Team', href: '/#team' }, item]
+    : [item]
+);
 ---
 
 <header class="navbar">
   <div class="navbar-bar">
     <a class="brand" href="/#top" aria-label={`${site.name} home`}>
-      <Brand />
+      <Brand variant="light" />
     </a>
 
     <nav class="links" aria-label="Primary">
       {
-        site.nav.map((item) => (
+        nav.map((item) => (
           <a class="nav-link" href={item.href}>
             {item.label}
           </a>
@@ -40,7 +48,7 @@ import { site } from '../data/site';
         <div class="menu-panel">
           <nav aria-label="Mobile">
             {
-              site.nav.map((item) => (
+              nav.map((item) => (
                 <a class="menu-link" href={item.href}>
                   {item.label}
                 </a>
@@ -82,17 +90,17 @@ import { site } from '../data/site';
     background:
       linear-gradient(
         115deg,
-        rgb(255 255 255 / 0.4),
-        rgb(255 255 255 / 0.06) 55%,
-        rgb(255 255 255 / 0.28)
+        rgb(255 255 255 / 0.072),
+        rgb(255 255 255 / 0.011) 55%,
+        rgb(255 255 255 / 0.05)
       ),
       var(--nav-bg);
-    border: 1px solid rgb(255 255 255 / 0.65);
+    border: 1px solid rgb(255 255 255 / 0.117);
     border-radius: 9999px;
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.6),
-      inset 0 -1px 0 rgb(255 255 255 / 0.2),
-      inset 0 0 24px rgb(255 255 255 / 0.12),
+      inset 0 1px 0 rgb(255 255 255 / 0.108),
+      inset 0 -1px 0 rgb(255 255 255 / 0.036),
+      inset 0 0 24px rgb(255 255 255 / 0.022),
       0 12px 40px var(--bar-shadow);
     -webkit-backdrop-filter: blur(28px) saturate(200%);
     backdrop-filter: blur(28px) saturate(200%);
@@ -108,8 +116,8 @@ import { site } from '../data/site';
     background: linear-gradient(
       100deg,
       transparent 18%,
-      rgb(255 255 255 / 0.35) 42%,
-      rgb(255 255 255 / 0.04) 60%,
+      rgb(255 255 255 / 0.063) 42%,
+      rgb(255 255 255 / 0.007) 60%,
       transparent 80%
     );
     pointer-events: none;
@@ -155,6 +163,7 @@ import { site } from '../data/site';
     right: 0;
   }
   .actions {
+    grid-column: 3; /* stays right when the links are hidden on mobile */
     display: flex;
     align-items: center;
     justify-self: end;
@@ -224,15 +233,15 @@ import { site } from '../data/site';
     background:
       linear-gradient(
         160deg,
-        rgb(255 255 255 / 0.35),
-        rgb(255 255 255 / 0.08)
+        rgb(255 255 255 / 0.063),
+        rgb(255 255 255 / 0.014)
       ),
       var(--nav-bg);
-    border: 1px solid rgb(255 255 255 / 0.6);
+    border: 1px solid rgb(255 255 255 / 0.108);
     border-radius: 12px;
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.5),
-      inset 0 0 16px rgb(255 255 255 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.09),
+      inset 0 0 16px rgb(255 255 255 / 0.018),
       0 12px 40px var(--bar-shadow);
     -webkit-backdrop-filter: blur(28px) saturate(200%);
     backdrop-filter: blur(28px) saturate(200%);

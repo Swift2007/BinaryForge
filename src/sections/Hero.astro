@@ -1,27 +1,22 @@
-<!-- HAUTEK hero: photo backdrop, headline, one sentence, two actions.
+<!-- HAUTEK hero: icon swarm backdrop, headline, one sentence, two actions.
      OWNER: all words come from src/data/content.ts (hero). -->
 ---
+import IconSwarm from '../components/IconSwarm.astro';
 import Button from '../components/Button.astro';
 import { hero } from '../data/content';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <!-- Photo backdrop with a page-tone wash so type keeps full contrast. -->
-  <div class="hero-bg" aria-hidden="true">
-    <img
-      src="/hero-bg.jpg"
-      alt=""
-      width="1920"
-      height="1280"
-      loading="eager"
-      fetchpriority="high"
-    />
-  </div>
+  <IconSwarm />
   <div class="container hero-inner">
     <h1 id="hero-title" class="display hero-title">{hero.title}</h1>
     <p class="lede hero-lede">{hero.intro}</p>
     <div class="hero-actions">
-      <Button href={hero.primaryCta.href} label={hero.primaryCta.label} />
+      <Button
+        href={hero.primaryCta.href}
+        label={hero.primaryCta.label}
+        magnetic
+      />
       <a class="link-arrow" href={hero.secondaryCta.href}>
         {hero.secondaryCta.label}
         <span class="arrow" aria-hidden="true">&rarr;</span>
@@ -35,73 +30,17 @@ import { hero } from '../data/content';
     position: relative;
     display: flex;
     align-items: center;
-    /* Full first screen: the photo runs from above the top edge (under
-       the floating navbar) to the exact bottom edge of the viewport, so
-       no bare background shows before the first scroll. The 12px matches
+    /* Full first screen: the backdrop runs from above the top edge (under
+       the floating navbar) to the exact bottom edge of the viewport.
+       The 12px matches
        the navbar offset that the -76px margin consumes. vh first as the
        fallback for browsers without svh. */
     min-height: calc(100vh + 12px);
     min-height: calc(100svh + 12px);
-    margin-top: -76px; /* slide under the floating navbar: photo to the very top */
+    margin-top: -76px; /* slide under the floating navbar */
     padding: 196px 0 180px;
     overflow: hidden; /* overflow: clip is preferred where supported */
     overflow: clip;
-  }
-  /* Photo backdrop. A light asymmetric wash: stronger at the left edge
-     where the headline sits, almost bare on the right, so the photo's
-     teal sky stays vivid while ink type keeps its contrast. Both
-     gradients declare literal values first (no color-mix support),
-     then the token calc so it tracks a theme change. */
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .hero-bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .hero-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgb(246 247 249 / 0.55) 0%,
-      rgb(246 247 249 / 0.28) 45%,
-      rgb(246 247 249 / 0.12) 100%
-    );
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--bg) 55%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 28%, transparent) 45%,
-      color-mix(in srgb, var(--bg) 12%, transparent) 100%
-    );
-  }
-  @media (max-width: 768px) {
-    /* Portrait crop: the photo's top half is pale concrete that reads
-       as blank under a wash, so the frame shifts down to the skylight
-       and the wash runs top to bottom instead: solid enough behind the
-       headline, nearly bare at the bottom so the teal reads. */
-    .hero-bg img {
-      object-position: 50% 78%;
-    }
-    .hero-bg::after {
-      background: linear-gradient(
-        180deg,
-        rgb(246 247 249 / 0.6) 0%,
-        rgb(246 247 249 / 0.3) 55%,
-        rgb(246 247 249 / 0.1) 100%
-      );
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg) 60%, transparent) 0%,
-        color-mix(in srgb, var(--bg) 30%, transparent) 55%,
-        color-mix(in srgb, var(--bg) 10%, transparent) 100%
-      );
-    }
   }
   .hero-inner {
     position: relative;

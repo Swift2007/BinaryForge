@@ -5,12 +5,12 @@
 
 export const hero = {
   // One large headline. Keep it under 8 words.
-  title: 'Software built to last.',
+  title: 'Built by us. Built for you.',
   // One supporting sentence.
   intro:
-    'HAUTEK is a small software startup. We design and build mobile apps, websites and business tools, and we stay to maintain them.',
-  primaryCta: { label: 'See our services', href: '#services' },
-  secondaryCta: { label: 'Contact us', href: '#contact' },
+    'HAUTEK is a software startup in Malawi. We make our own apps, and we build software for businesses with the same care.',
+  primaryCta: { label: 'See our products', href: '#products' },
+  secondaryCta: { label: 'Build with us', href: '#contact' },
 };
 
 export const whyUs = {
@@ -35,10 +35,10 @@ export const whyUs = {
 };
 
 export const services = {
-  eyebrow: 'Services',
-  heading: 'What we build',
+  eyebrow: 'For businesses',
+  heading: 'We build for you too',
   intro:
-    'Four things, done well. If your project fits one of these, we can help.',
+    'Client work sits alongside our own products. If your project fits one of these, we can help.',
   items: [
     {
       // The id doubles as a deep-link anchor for the footer's Services column.
@@ -70,15 +70,38 @@ export const services = {
   cta: { label: 'Start a project', href: '#contact' },
 };
 
-export const work = {
-  eyebrow: 'Work',
-  heading: 'Recent projects',
-  intro: 'A few things we have shipped. Open a project to see its details.',
+export interface Product {
+  slug: string;
+  title: string;
+  text: string;
+  about: string;
+  href: string;
+  cta: string;
+  status?: string;
+  link?: { label: string; href: string };
+  screenshots?: { src: string; alt: string }[];
+}
+
+export const products: {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  items: Product[];
+} = {
+  eyebrow: 'Products',
+  heading: 'What we are building',
+  intro: 'Our own apps, designed and built by us. Screens show sample content.',
   // The slug drives the project page (/projects/<slug>) built by
   // src/pages/projects/[slug].astro. `about` is a brief explainer
   // sourced from each project's Privacy Policy; the card href must
   // match the slug, and each project's documents live at
   // /terms/<slug> and /privacy/<slug>.
+  //
+  // Optional fields, shown only once you fill them in:
+  //   status: 'Beta'  (or 'Live', 'In development'. Use the true one.)
+  //   link: { label: 'Get it on Google Play', href: 'https://...' }
+  //   screenshots: [{ src: '/products/serafim-1.png', alt: 'The feed' }]
+  //     (put the image files in public/products/)
   items: [
     {
       slug: 'serafim',
@@ -87,7 +110,13 @@ export const work = {
       about:
         'Serafim is a social app for communities. You sign in with email or Google, build a profile with your display name, bio and interests, and add friends. Posts, comments and reactions called sparks fill your feed, and groups and circles organise your people. Real-time chat keeps the conversation going, with backups you can save to Google Drive. The app collects no precise location, and you can delete your account and data when you leave.',
       href: '/projects/serafim',
-      cta: 'Project details',
+      screenshots: [
+        { src: '/products/serafim-1.webp', alt: 'Serafim feed with a post about a hike' },
+        { src: '/products/serafim-2.webp', alt: 'Serafim chat with photos and a shared post' },
+        { src: '/products/serafim-3.webp', alt: 'Serafim circles to join' },
+        { src: '/products/serafim-4.webp', alt: 'Serafim post with comments and replies' },
+      ],
+      cta: 'Product details',
     },
     {
       slug: 'hitarujp',
@@ -96,9 +125,32 @@ export const work = {
       about:
         'HitaruJP is a Japanese language app built around curated videos. You set your JLPT level, and the app recommends videos that fit it. Watch with transcripts on YouTube, save sentences, and grow vocabulary and flashcards through review sessions. AI explanations break down what you are reading. Progress tracks your activity days, and the backend stores no email addresses.',
       href: '/projects/hitarujp',
-      cta: 'Project details',
+      screenshots: [
+        { src: '/products/hitarujp-1.webp', alt: 'HitaruJP home with today\'s goal and video picks' },
+        { src: '/products/hitarujp-2.webp', alt: 'HitaruJP dialogue with a word meaning open' },
+        { src: '/products/hitarujp-3.webp', alt: 'HitaruJP flashcard review' },
+        { src: '/products/hitarujp-4.webp', alt: 'HitaruJP fox companion and experience points' },
+        { src: '/products/hitarujp-5.webp', alt: 'HitaruJP library of videos, books and dialogues' },
+        { src: '/products/hitarujp-6.webp', alt: 'HitaruJP profile with day streak' },
+      ],
+      cta: 'Product details',
     },
   ],
+};
+
+// The Team section and its nav link stay hidden while this list is
+// empty. Add real people only, for example:
+//   { name: 'Full Name', role: 'Mobile developer',
+//     text: 'One sentence about what they do.',
+//     photo: '/team/name.jpg' },  // optional, file in public/team/
+export const team: {
+  eyebrow: string;
+  heading: string;
+  members: { name: string; role: string; text: string; photo?: string }[];
+} = {
+  eyebrow: 'Team',
+  heading: 'Who you work with',
+  members: [],
 };
 
 export const process = {
@@ -135,6 +187,11 @@ export const faq = {
   heading: 'Common questions',
   intro: 'Short answers to what people ask before starting a project.',
   items: [
+    {
+      question: 'Do you build for other businesses?',
+      answer:
+        'Yes. We make our own apps, and we also design and build software for clients.',
+    },
     {
       question: 'How much does a project cost?',
       answer:
@@ -194,6 +251,6 @@ export const contact = {
 };
 
 export const footer = {
-  note: 'Software built by a small startup that cares about craft.',
+  note: 'A software startup in Malawi, building our own products and yours.',
   rights: '\u00A9 2026 HAUTEK. All rights reserved.',
 };

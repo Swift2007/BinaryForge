@@ -137,7 +137,8 @@ h3 {
     background-color 200ms ease-out,
     color 200ms ease-out,
     border-color 200ms ease-out,
-    transform 100ms ease-out;
+    transform 100ms ease-out,
+    translate 200ms ease-out;
 }
 /* Press feedback at once (pointer-down), not on release. */
 .btn:active {
